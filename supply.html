@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05. Wage Gap — Threads // Consequence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#141413',
+                        cream: '#FAF7F0',
+                        coral: '#FF4D36',
+                        acidLime: '#C8F542',
+                        cyanPulse: '#00B4D8',
+                        solarGold: '#FFB703',
+                        amberSoft: '#FFF3D1',
+                        emeraldMint: '#10B981'
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'brutal': '5px 5px 0px 0px #141413',
+                        'brutal-sm': '3px 3px 0px 0px #141413'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .animated-bar { transition: width 1s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
+</head>
+<body class="bg-amberSoft/80 text-ink font-sans antialiased selection:bg-solarGold selection:text-ink overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group text-left">
+                <span class="w-4 h-4 rounded-sm bg-solarGold border-2 border-ink rotate-12 group-hover:rotate-45 transition-transform inline-block"></span>
+                <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight uppercase text-ink">
+                    Threads // Consequence
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">01. Intro</a>
+                <a href="environment.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">02. Eco-Damage</a>
+                <a href="labor.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">03. Human Cost</a>
+                <a href="corporate.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">04. Big Brands</a>
+                <a href="supply.html" class="px-3.5 py-2 rounded-xl border-2 bg-solarGold text-ink border-ink shadow-brutal-sm">05. Wage Gap</a>
+                <a href="manifesto.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">06. Fight Back</a>
+                <a href="global.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">07. World Data</a>
+            </nav>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="lg:hidden p-2.5 rounded-xl border-2 border-ink bg-solarGold text-ink shadow-brutal-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t-2 border-ink bg-cream px-4 py-5 space-y-2.5">
+            <a href="index.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">01. Intro — The Haul Trap</a>
+            <a href="environment.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">02. Eco-Damage — Toxic Rivers &amp; Microplastics</a>
+            <a href="labor.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">03. Human Cost — Behind the $5 Tee</a>
+            <a href="corporate.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">04. Big Brands — Ultra-Fast Overproduction</a>
+            <a href="supply.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-solarGold text-ink">05. Wage Gap — Supply Chain Secrets</a>
+            <a href="manifesto.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">06. Fight Back — Slow Fashion Checklist</a>
+            <a href="global.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-ink text-acidLime">07. World Data — Animated Global Recap</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-16 sm:py-20 bg-solarGold text-ink border-b-2 border-ink">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-ink text-solarGold font-extrabold text-xs uppercase tracking-widest">
+                        Chapter 05 // Supply Chain Opacity
+                    </span>
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.05]">
+                        LEGAL MINIMUM WAGE IS NOT A <span class="bg-white px-3 rounded-xl border-2 border-ink inline-block -rotate-1">LIVING WAGE.</span>
+                    </h1>
+                    <p class="text-lg text-ink/85 font-medium leading-relaxed">
+                        Brands hide behind 4 layers of secret subcontractors—allowing them to claim ignorance when factories pay poverty wages or dump raw chemicals.
+                    </p>
+                </div>
+                <div class="lg:col-span-5">
+                    <figure class="bg-ink p-4 rounded-3xl border-2 border-ink shadow-brutal">
+                        <div class="overflow-hidden rounded-2xl aspect-[4/3] border-2 border-solarGold">
+                            <img
+                                src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80"
+                                alt="Rolls of fabric inside a textile supply warehouse"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/900x675/FFB703/141413?text=48%25+Wage+Shortfall';"
+                            />
+                        </div>
+                        <figcaption class="pt-3 px-1 flex justify-between text-xs font-extrabold uppercase text-solarGold">
+                            <span>94% Raw Farms Untraced</span>
+                            <span>$16B Unpaid Orders</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animated Living Wage Gap Chart -->
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="bg-white rounded-3xl p-8 border-2 border-ink shadow-brutal space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-2 border-ink/10">
+                        <div>
+                            <span class="px-3 py-1 rounded-lg bg-solarGold border border-ink text-xs font-extrabold uppercase">Monthly Pay Comparison (USD)</span>
+                            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink">What Workers Get vs. What Survival Costs</h2>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" data-wage-region="all" class="wage-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-ink text-solarGold cursor-pointer">All</button>
+                            <button type="button" data-wage-region="asia" class="wage-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink cursor-pointer">Asia</button>
+                            <button type="button" data-wage-region="other" class="wage-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink cursor-pointer">Europe/Americas</button>
+                        </div>
+                    </div>
+
+                    <div class="wage-row space-y-2" data-region="asia">
+                        <div class="flex justify-between text-sm font-bold">
+                            <span>Bangladesh (Dhaka)</span>
+                            <span class="font-mono text-xs">Paid: <strong class="text-coral">$113</strong> / Living Wage: <strong class="text-emeraldMint">$256</strong></span>
+                        </div>
+                        <div class="relative w-full h-8 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                            <div class="wage-living-bar animated-bar absolute top-0 left-0 h-full bg-emeraldMint/30 border-r-2 border-ink" data-width="46%" style="width: 0%;"></div>
+                            <div class="wage-min-bar animated-bar relative z-10 h-full bg-coral flex items-center px-3 text-xs font-extrabold text-white" data-width="20%" style="width: 0%;">44%</div>
+                        </div>
+                    </div>
+
+                    <div class="wage-row space-y-2" data-region="asia">
+                        <div class="flex justify-between text-sm font-bold">
+                            <span>India (Tiruppur)</span>
+                            <span class="font-mono text-xs">Paid: <strong class="text-coral">$145</strong> / Living Wage: <strong class="text-emeraldMint">$310</strong></span>
+                        </div>
+                        <div class="relative w-full h-8 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                            <div class="wage-living-bar animated-bar absolute top-0 left-0 h-full bg-emeraldMint/30 border-r-2 border-ink" data-width="56%" style="width: 0%;"></div>
+                            <div class="wage-min-bar animated-bar relative z-10 h-full bg-coral flex items-center px-3 text-xs font-extrabold text-white" data-width="26%" style="width: 0%;">47%</div>
+                        </div>
+                    </div>
+
+                    <div class="wage-row space-y-2" data-region="asia">
+                        <div class="flex justify-between text-sm font-bold">
+                            <span>Cambodia (Phnom Penh)</span>
+                            <span class="font-mono text-xs">Paid: <strong class="text-coral">$204</strong> / Living Wage: <strong class="text-emeraldMint">$385</strong></span>
+                        </div>
+                        <div class="relative w-full h-8 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                            <div class="wage-living-bar animated-bar absolute top-0 left-0 h-full bg-emeraldMint/30 border-r-2 border-ink" data-width="69%" style="width: 0%;"></div>
+                            <div class="wage-min-bar animated-bar relative z-10 h-full bg-coral flex items-center px-3 text-xs font-extrabold text-white" data-width="37%" style="width: 0%;">53%</div>
+                        </div>
+                    </div>
+
+                    <div class="wage-row space-y-2" data-region="other">
+                        <div class="flex justify-between text-sm font-bold">
+                            <span>Turkey (Istanbul)</span>
+                            <span class="font-mono text-xs">Paid: <strong class="text-coral">$340</strong> / Living Wage: <strong class="text-emeraldMint">$555</strong></span>
+                        </div>
+                        <div class="relative w-full h-8 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                            <div class="wage-living-bar animated-bar absolute top-0 left-0 h-full bg-emeraldMint/30 border-r-2 border-ink" data-width="100%" style="width: 0%;"></div>
+                            <div class="wage-min-bar animated-bar relative z-10 h-full bg-coral flex items-center px-3 text-xs font-extrabold text-white" data-width="61%" style="width: 0%;">61%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier Opacity Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border-2 border-ink shadow-brutal-sm">
+                        <span class="text-xs font-extrabold uppercase text-emeraldMint">Tier 1 // Sewing</span>
+                        <p class="font-display text-3xl font-extrabold mt-1">52% Visible</p>
+                        <div class="w-full h-3 bg-cream rounded-full border border-ink my-3 overflow-hidden"><div class="tier-bar animated-bar h-full bg-emeraldMint" data-width="52%" style="width:0%"></div></div>
+                        <p class="text-xs text-ink/75 font-medium">Final stitching factories disclosed by top brands.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-2 border-ink shadow-brutal-sm">
+                        <span class="text-xs font-extrabold uppercase text-cyanPulse">Tier 2 // Dyeing</span>
+                        <p class="font-display text-3xl font-extrabold mt-1">29% Visible</p>
+                        <div class="w-full h-3 bg-cream rounded-full border border-ink my-3 overflow-hidden"><div class="tier-bar animated-bar h-full bg-cyanPulse" data-width="29%" style="width:0%"></div></div>
+                        <p class="text-xs text-ink/75 font-medium">71% of toxic dye houses remain hidden.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-2 border-ink shadow-brutal-sm">
+                        <span class="text-xs font-extrabold uppercase text-solarGold">Tier 3 // Yarn Mills</span>
+                        <p class="font-display text-3xl font-extrabold mt-1">14% Visible</p>
+                        <div class="w-full h-3 bg-cream rounded-full border border-ink my-3 overflow-hidden"><div class="tier-bar animated-bar h-full bg-solarGold" data-width="14%" style="width:0%"></div></div>
+                        <p class="text-xs text-ink/75 font-medium">86% of spinning mills are untraced.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-2 border-ink shadow-brutal-sm">
+                        <span class="text-xs font-extrabold uppercase text-coral">Tier 4 // Raw Farms</span>
+                        <p class="font-display text-3xl font-extrabold mt-1">6% Visible</p>
+                        <div class="w-full h-3 bg-cream rounded-full border border-ink my-3 overflow-hidden"><div class="tier-bar animated-bar h-full bg-coral" data-width="6%" style="width:0%"></div></div>
+                        <p class="text-xs text-ink/75 font-medium">94% blind spot at cotton &amp; oil extraction.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between gap-4">
+                    <a href="corporate.html" class="px-6 py-3 rounded-xl bg-white border-2 border-ink font-bold text-xs uppercase shadow-brutal-sm">&larr; 04. Big Brands</a>
+                    <a href="manifesto.html" class="px-6 py-3 rounded-xl bg-acidLime text-ink border-2 border-ink font-bold text-xs uppercase shadow-brutal-sm">Next: 06. Fight Back &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-cream border-t-2 border-cream/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <span class="font-display text-lg font-extrabold uppercase text-acidLime">Threads // Consequence</span>
+                <p class="mt-1 text-xs text-cream/70">Visual zine exposing fast fashion's true cost across people, brands, and the planet.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs font-bold uppercase">
+                <a href="index.html" class="hover:text-coral">01. Intro</a>
+                <a href="environment.html" class="hover:text-cyanPulse">02. Eco</a>
+                <a href="labor.html" class="hover:text-magentaPop">03. Human</a>
+                <a href="corporate.html" class="hover:text-electricViolet">04. Brands</a>
+                <a href="supply.html" class="text-solarGold underline">05. Wages</a>
+                <a href="manifesto.html" class="hover:text-acidLime">06. Action</a>
+                <a href="global.html" class="hover:text-acidLime">07. World Data</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            function animateSupplyBars() {
+                document.querySelectorAll('.wage-living-bar, .wage-min-bar, .tier-bar').forEach(bar => {
+                    const target = bar.getAttribute('data-width') || '0%';
+                    bar.style.width = '0%';
+                    setTimeout(() => bar.style.width = target, 100);
+                });
+            }
+            animateSupplyBars();
+
+            const wageFilterBtns = document.querySelectorAll('.wage-filter-btn');
+            wageFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const region = btn.getAttribute('data-wage-region');
+                    wageFilterBtns.forEach(b => b.className = 'wage-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink cursor-pointer');
+                    btn.className = 'wage-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-ink text-solarGold cursor-pointer';
+                    document.querySelectorAll('.wage-row').forEach(row => {
+                        row.style.display = (region === 'all' || row.getAttribute('data-region') === region) ? 'block' : 'none';
+                    });
+                    animateSupplyBars();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

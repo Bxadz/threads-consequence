@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07. World Data & UN SDGs — Threads // Consequence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#141413',
+                        cream: '#FAF7F0',
+                        coral: '#FF4D36',
+                        acidLime: '#C8F542',
+                        cyanPulse: '#00B4D8',
+                        electricViolet: '#8338EC',
+                        solarGold: '#FFB703',
+                        magentaPop: '#EC4899',
+                        // Official United Nations SDG Brand Colors
+                        unBlue: '#009EDB',
+                        sdg12: '#BF8B2E',
+                        sdg8: '#A21942',
+                        sdg6: '#26BDE2',
+                        sdg13: '#3F7E44',
+                        sdg14: '#0A97D9'
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'brutal-sm': '3px 3px 0px 0px #141413',
+                        'brutal-white': '5px 5px 0px 0px #FAF7F0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .animated-bar { transition: width 1s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
+</head>
+<body class="bg-ink text-cream font-sans antialiased selection:bg-acidLime selection:text-ink overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-ink text-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group text-left">
+                <span class="w-4 h-4 rounded-sm bg-ink border-2 border-ink rotate-12 group-hover:rotate-45 transition-transform inline-block"></span>
+                <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight uppercase text-ink">
+                    Threads // Consequence
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">01. Intro</a>
+                <a href="environment.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">02. Eco-Damage</a>
+                <a href="labor.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">03. Human Cost</a>
+                <a href="corporate.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">04. Big Brands</a>
+                <a href="supply.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">05. Wage Gap</a>
+                <a href="manifesto.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">06. Fight Back</a>
+                <a href="global.html" class="px-3.5 py-2 rounded-xl border-2 bg-ink text-acidLime border-ink shadow-brutal-sm">07. World Data</a>
+            </nav>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="lg:hidden p-2.5 rounded-xl border-2 border-ink bg-ink text-acidLime shadow-brutal-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t-2 border-ink bg-cream px-4 py-5 space-y-2.5 text-ink">
+            <a href="index.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white">01. Intro — The Haul Trap</a>
+            <a href="environment.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white">02. Eco-Damage — Toxic Rivers &amp; Microplastics</a>
+            <a href="labor.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white">03. Human Cost — Behind the $5 Tee</a>
+            <a href="corporate.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white">04. Big Brands — Ultra-Fast Overproduction</a>
+            <a href="supply.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white">05. Wage Gap — Supply Chain Secrets</a>
+            <a href="manifesto.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white">06. Fight Back — Slow Fashion Checklist</a>
+            <a href="global.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-ink text-acidLime">07. World Data — Animated Global Recap</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-14 border-b-2 border-cream/15 bg-gradient-to-r from-ink via-[#1F1C2C] to-ink">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-acidLime text-ink text-xs font-extrabold uppercase tracking-widest">
+                        Chapter 07 // Planetary Data Recap
+                    </span>
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold text-white leading-none">
+                        WORLDWIDE IMPACT <span class="text-cyanPulse">IN MOTION.</span>
+                    </h1>
+                    <p class="text-base text-cream/75 max-w-2xl">
+                        Every single animated chart below summarizes how fast fashion warps our planet—from landfills to climate emissions across all continents.
+                    </p>
+                </div>
+                <button type="button" id="replay-global-graphs" class="self-start md:self-auto px-5 py-3 rounded-xl bg-acidLime text-ink border-2 border-white text-xs font-extrabold uppercase tracking-wider shadow-brutal-white hover:-translate-y-0.5 transition-transform cursor-pointer">
+                    &#8635; Replay All Animations
+                </button>
+            </div>
+        </section>
+
+        <!-- Donut + Carbon Bars -->
+        <section class="py-14 border-b-2 border-cream/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Graph 1: Donut -->
+                <div class="lg:col-span-6 bg-[#1D1D1B] rounded-3xl p-8 border-2 border-cream/20 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-coral">Graph 01 // Where 92M Tons Go</span>
+                        <h2 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-white">Global Clothing Graveyard</h2>
+                    </div>
+
+                    <div class="my-8 flex flex-col sm:flex-row items-center justify-center gap-8">
+                        <div class="relative w-52 h-52 shrink-0">
+                            <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90 overflow-visible">
+                                <circle cx="80" cy="80" r="60" fill="none" stroke="#2D2D2A" stroke-width="22" />
+                                <circle id="donut-seg-landfill" class="donut-seg cursor-pointer hover:opacity-85" data-label="Landfilled" data-pct="73%" data-detail="67.2M tons buried or burned every year" cx="80" cy="80" r="60" fill="none" stroke="#FF4D36" stroke-width="22" stroke-dasharray="0 377" stroke-dashoffset="0" />
+                                <circle id="donut-seg-lost" class="donut-seg cursor-pointer hover:opacity-85" data-label="Factory Waste" data-pct="14%" data-detail="12.9M tons lost in factory cutting scraps" cx="80" cy="80" r="60" fill="none" stroke="#8338EC" stroke-width="22" stroke-dasharray="0 377" stroke-dashoffset="-275.2" />
+                                <circle id="donut-seg-down" class="donut-seg cursor-pointer hover:opacity-85" data-label="Downcycled" data-pct="12%" data-detail="11.0M tons shredded into insulation/rags" cx="80" cy="80" r="60" fill="none" stroke="#00B4D8" stroke-width="22" stroke-dasharray="0 377" stroke-dashoffset="-328.0" />
+                                <circle id="donut-seg-recycled" class="donut-seg cursor-pointer hover:opacity-85" data-label="Recycled" data-pct="<1%" data-detail="Under 1% actually becomes new clothes" cx="80" cy="80" r="60" fill="none" stroke="#C8F542" stroke-width="22" stroke-dasharray="0 377" stroke-dashoffset="-373.2" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+                                <span id="donut-center-pct" class="font-display text-3xl font-extrabold text-coral">73%</span>
+                                <span id="donut-center-label" class="text-[11px] font-bold uppercase text-white mt-0.5">Landfilled</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs w-full font-bold">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-coral/20 border border-coral/40"><span>&#9632; Landfilled / Burned</span><span class="text-coral">73%</span></div>
+                            <div class="flex justify-between p-2.5 rounded-xl bg-electricViolet/20 border border-electricViolet/40"><span>&#9632; Factory Offcuts</span><span class="text-electricViolet">14%</span></div>
+                            <div class="flex justify-between p-2.5 rounded-xl bg-cyanPulse/20 border border-cyanPulse/40"><span>&#9632; Downcycled Rags</span><span class="text-cyanPulse">12%</span></div>
+                            <div class="flex justify-between p-2.5 rounded-xl bg-acidLime/20 border border-acidLime/40"><span>&#9632; New Garments</span><span class="text-acidLime">&lt;1%</span></div>
+                        </div>
+                    </div>
+                    <p id="donut-detail-caption" class="text-xs text-center font-bold text-acidLime bg-ink py-2.5 px-4 rounded-xl border border-cream/15">
+                        67.2M tons buried or burned every year
+                    </p>
+                </div>
+
+                <!-- Graph 2: Carbon Bars -->
+                <div class="lg:col-span-6 bg-[#1D1D1B] rounded-3xl p-8 border-2 border-cream/20 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-cyanPulse">Graph 02 // Climate Pollution</span>
+                        <h2 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-white">Fashion vs. Planes &amp; Ships</h2>
+                    </div>
+
+                    <div class="my-8 space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold uppercase mb-2">
+                                <span class="text-coral">Global Fashion Industry</span>
+                                <span class="text-coral">10.0% (1.2B Tons CO2e)</span>
+                            </div>
+                            <div class="w-full h-7 bg-ink rounded-xl border border-cream/20 overflow-hidden">
+                                <div class="global-carbon-bar animated-bar h-full bg-gradient-to-r from-coral to-solarGold" data-width="100%" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold uppercase mb-2">
+                                <span class="text-cyanPulse">Maritime Cargo Shipping</span>
+                                <span class="text-cyanPulse">3.1% (370M Tons CO2e)</span>
+                            </div>
+                            <div class="w-full h-7 bg-ink rounded-xl border border-cream/20 overflow-hidden">
+                                <div class="global-carbon-bar animated-bar h-full bg-cyanPulse" data-width="31%" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold uppercase mb-2">
+                                <span class="text-magentaPop">All International Flights</span>
+                                <span class="text-magentaPop">2.5% (300M Tons CO2e)</span>
+                            </div>
+                            <div class="w-full h-7 bg-ink rounded-xl border border-cream/20 overflow-hidden">
+                                <div class="global-carbon-bar animated-bar h-full bg-magentaPop" data-width="25%" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-acidLime text-ink text-xs font-bold">
+                        ALERT: At current growth rates, fashion's greenhouse emissions will jump another +50% by 2030.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graph 3: Continent Gauges + Graph 4: UN SDGs -->
+        <section class="py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-acidLime">Graph 03 // Continent Explorer</span>
+                <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold text-white mb-6">Tap a Continent to Animate Impact</h2>
+
+                <div class="flex flex-wrap gap-2.5 mb-8" id="region-selector-tabs">
+                    <button type="button" data-region-key="asia" class="region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-acidLime text-ink cursor-pointer">Asia-Pacific</button>
+                    <button type="button" data-region-key="namerica" class="region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-[#262623] text-white hover:bg-white/20 cursor-pointer">North America</button>
+                    <button type="button" data-region-key="europe" class="region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-[#262623] text-white hover:bg-white/20 cursor-pointer">Europe</button>
+                    <button type="button" data-region-key="africa" class="region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-[#262623] text-white hover:bg-white/20 cursor-pointer">Sub-Saharan Africa</button>
+                    <button type="button" data-region-key="samerica" class="region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-[#262623] text-white hover:bg-white/20 cursor-pointer">South America</button>
+                </div>
+
+                <div class="bg-[#1D1D1B] rounded-3xl p-8 border-2 border-cream/20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-3">
+                        <span id="reg-role-badge" class="inline-block px-3.5 py-1 rounded-full bg-coral text-white text-xs font-extrabold uppercase">60%+ Global Production</span>
+                        <h3 id="reg-title" class="font-display text-3xl font-extrabold text-white">Asia-Pacific</h3>
+                        <p id="reg-summary" class="text-sm text-cream/80 leading-relaxed">
+                            Home to the world's largest garment factories across China, Bangladesh, Vietnam, and India—absorbing severe river pollution and low-wage labor pressure.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div class="bg-ink p-6 rounded-2xl border border-coral/40 text-center">
+                            <div class="relative w-24 h-24 mx-auto">
+                                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="#2D2D2A" stroke-width="10" />
+                                    <circle id="gauge-1-circle" class="transition-all duration-1000 ease-out" cx="50" cy="50" r="40" fill="none" stroke="#FF4D36" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="95" />
+                                </svg>
+                                <span id="gauge-1-val" class="absolute inset-0 flex items-center justify-center font-display text-xl font-extrabold text-coral">62%</span>
+                            </div>
+                            <p id="gauge-1-title" class="mt-3 text-xs font-extrabold uppercase text-white">Production Share</p>
+                            <p id="gauge-1-sub" class="text-[11px] text-cream/65 mt-1">Global apparel output</p>
+                        </div>
+
+                        <div class="bg-ink p-6 rounded-2xl border border-cyanPulse/40 text-center">
+                            <div class="relative w-24 h-24 mx-auto">
+                                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="#2D2D2A" stroke-width="10" />
+                                    <circle id="gauge-2-circle" class="transition-all duration-1000 ease-out" cx="50" cy="50" r="40" fill="none" stroke="#00B4D8" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="65" />
+                                </svg>
+                                <span id="gauge-2-val" class="absolute inset-0 flex items-center justify-center font-display text-xl font-extrabold text-cyanPulse">74%</span>
+                            </div>
+                            <p id="gauge-2-title" class="mt-3 text-xs font-extrabold uppercase text-white">Water Impact</p>
+                            <p id="gauge-2-sub" class="text-[11px] text-cream/65 mt-1">Industrial dye discharge</p>
+                        </div>
+
+                        <div class="bg-ink p-6 rounded-2xl border border-acidLime/40 text-center">
+                            <div class="relative w-24 h-24 mx-auto">
+                                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="#2D2D2A" stroke-width="10" />
+                                    <circle id="gauge-3-circle" class="transition-all duration-1000 ease-out" cx="50" cy="50" r="40" fill="none" stroke="#C8F542" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="120" />
+                                </svg>
+                                <span id="gauge-3-val" class="absolute inset-0 flex items-center justify-center font-display text-xl font-extrabold text-acidLime">52%</span>
+                            </div>
+                            <p id="gauge-3-title" class="mt-3 text-xs font-extrabold uppercase text-white">Wage Shortfall</p>
+                            <p id="gauge-3-sub" class="text-[11px] text-cream/65 mt-1">Avg. worker pay deficit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- United Nations Sustainable Development Goals Section -->
+                <div id="un-sdg" class="mt-14 bg-[#1D1D1B] rounded-3xl p-8 sm:p-10 border-2 border-unBlue/60 space-y-8">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-cream/15">
+                        <div class="space-y-3">
+                            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-unBlue text-white text-xs font-extrabold uppercase tracking-widest">
+                                <span>&#127760;</span> UN 2030 Agenda // Global Rescue Mission
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                                Why the United Nations Declared Fast Fashion an Emergency
+                            </h2>
+                            <p class="text-sm sm:text-base text-cream/80 max-w-3xl leading-relaxed">
+                                Through the <strong class="text-unBlue">UN Alliance for Sustainable Fashion</strong> and the <strong class="text-white">17 Sustainable Development Goals (SDGs)</strong>, the United Nations is actively targeting clothing overproduction, toxic river dyes, and sweatshop wages before 2030. Tap any official UN Goal card below to inspect its targets.
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0" title="Official UN SDG Color Palette">
+                            <span class="w-6 h-6 rounded-md bg-sdg12 border border-white/30" title="SDG 12"></span>
+                            <span class="w-6 h-6 rounded-md bg-sdg8 border border-white/30" title="SDG 8"></span>
+                            <span class="w-6 h-6 rounded-md bg-sdg6 border border-white/30" title="SDG 6"></span>
+                            <span class="w-6 h-6 rounded-md bg-sdg13 border border-white/30" title="SDG 13"></span>
+                            <span class="w-6 h-6 rounded-md bg-sdg14 border border-white/30" title="SDG 14"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <button type="button" data-sdg="sdg12" class="sdg-card text-left p-5 rounded-2xl bg-sdg12 text-white border-2 border-white shadow-brutal-sm hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-3xl font-extrabold">12</span>
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/25">Core Goal</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-base font-extrabold uppercase leading-tight">
+                                    Responsible Consumption &amp; Production
+                                </h3>
+                            </div>
+                            <p class="mt-4 text-xs text-white/90 font-medium">
+                                Target 12.5: Slash the 92M tons of textile waste via circular recycling &amp; repair.
+                            </p>
+                        </button>
+
+                        <button type="button" data-sdg="sdg8" class="sdg-card text-left p-5 rounded-2xl bg-sdg8 text-white border-2 border-transparent hover:border-white hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-3xl font-extrabold">8</span>
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/25">Labor Rights</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-base font-extrabold uppercase leading-tight">
+                                    Decent Work &amp; Economic Growth
+                                </h3>
+                            </div>
+                            <p class="mt-4 text-xs text-white/90 font-medium">
+                                Target 8.7 &amp; 8.8: End forced garment labor, unsafe factories &amp; poverty wages.
+                            </p>
+                        </button>
+
+                        <button type="button" data-sdg="sdg6" class="sdg-card text-left p-5 rounded-2xl bg-sdg6 text-ink border-2 border-transparent hover:border-white hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-3xl font-extrabold">6</span>
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/15">Water</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-base font-extrabold uppercase leading-tight">
+                                    Clean Water &amp; Sanitation
+                                </h3>
+                            </div>
+                            <p class="mt-4 text-xs text-ink/90 font-bold">
+                                Target 6.3: Stop toxic textile dye dumping &amp; cut the 2,700L water cost per tee.
+                            </p>
+                        </button>
+
+                        <button type="button" data-sdg="sdg13" class="sdg-card text-left p-5 rounded-2xl bg-sdg13 text-white border-2 border-transparent hover:border-white hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-3xl font-extrabold">13</span>
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/25">Climate</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-base font-extrabold uppercase leading-tight">
+                                    Climate Action
+                                </h3>
+                            </div>
+                            <p class="mt-4 text-xs text-white/90 font-medium">
+                                UN Fashion Charter: Cut the industry's 10% global carbon footprint in half by 2030.
+                            </p>
+                        </button>
+
+                        <button type="button" data-sdg="sdg14" class="sdg-card text-left p-5 rounded-2xl bg-sdg14 text-white border-2 border-transparent hover:border-white hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-3xl font-extrabold">14</span>
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-black/25">Oceans</span>
+                                </div>
+                                <h3 class="mt-3 font-display text-base font-extrabold uppercase leading-tight">
+                                    Life Below Water
+                                </h3>
+                            </div>
+                            <p class="mt-4 text-xs text-white/90 font-medium">
+                                Target 14.1: Block the 500,000 tons of synthetic microplastics shed into oceans yearly.
+                            </p>
+                        </button>
+                    </div>
+
+                    <div id="sdg-detail-panel" class="p-6 rounded-2xl bg-ink border-2 border-sdg12 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div class="space-y-1.5">
+                            <span id="sdg-panel-tag" class="inline-block px-3 py-1 rounded-md bg-sdg12 text-white text-xs font-extrabold uppercase tracking-wider">
+                                UN SDG 12 // Responsible Consumption &amp; Production
+                            </span>
+                            <h4 id="sdg-panel-headline" class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                                Halving Global Textile Waste &amp; Ending Throwaway Hauls
+                            </h4>
+                            <p id="sdg-panel-body" class="text-sm text-cream/80 max-w-3xl">
+                                The UN warns that clothing production doubled since 2000 while garment lifespans fell by 36%. SDG 12 pushes governments to ban the incineration of unsold clothes and force brands to fund textile recycling.
+                            </p>
+                        </div>
+                        <div class="shrink-0 bg-[#262623] px-5 py-4 rounded-xl border border-cream/15 text-center min-w-[170px]">
+                            <span class="block text-[10px] font-extrabold uppercase text-cream/60">UN 2030 Benchmark</span>
+                            <span id="sdg-panel-stat" class="font-display text-2xl font-extrabold text-sdg12">-50% Waste</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex flex-wrap justify-between gap-4">
+                    <a href="manifesto.html" class="px-6 py-3 rounded-xl bg-[#262623] text-white border border-cream/25 font-bold text-xs uppercase">&larr; 06. Fight Back</a>
+                    <a href="index.html" class="px-6 py-3 rounded-xl bg-acidLime text-ink font-bold text-xs uppercase">Back to 01. Intro &uarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-cream border-t-2 border-cream/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <span class="font-display text-lg font-extrabold uppercase text-acidLime">Threads // Consequence</span>
+                <p class="mt-1 text-xs text-cream/70">Visual zine exposing fast fashion's true cost across people, brands, and the planet.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs font-bold uppercase">
+                <a href="index.html" class="hover:text-coral">01. Intro</a>
+                <a href="environment.html" class="hover:text-cyanPulse">02. Eco</a>
+                <a href="labor.html" class="hover:text-magentaPop">03. Human</a>
+                <a href="corporate.html" class="hover:text-electricViolet">04. Brands</a>
+                <a href="supply.html" class="hover:text-solarGold">05. Wages</a>
+                <a href="manifesto.html" class="hover:text-acidLime">06. Action</a>
+                <a href="global.html" class="text-acidLime underline">07. World Data</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            const regionalData = {
+                asia: {
+                    badge: '60%+ Global Production',
+                    title: 'Asia-Pacific',
+                    summary: 'Home to the world\'s largest garment factories across China, Bangladesh, Vietnam, and India—absorbing severe river pollution and low-wage labor pressure.',
+                    g1: { pct: 62, title: 'Production Share', sub: 'Global apparel output' },
+                    g2: { pct: 74, title: 'Water Impact', sub: 'Industrial dye discharge' },
+                    g3: { pct: 52, title: 'Wage Shortfall', sub: 'Avg. worker pay deficit' }
+                },
+                namerica: {
+                    badge: '81 lbs Trashed Per Person / Yr',
+                    title: 'North America',
+                    summary: 'Highest per-capita fast-fashion consumption globally: the average shopper buys 68 new garments a year and throws away 81 pounds of textiles.',
+                    g1: { pct: 28, title: 'Global Demand', sub: 'Share of retail value' },
+                    g2: { pct: 85, title: 'Landfill Rate', sub: 'Discarded domestic clothes' },
+                    g3: { pct: 67, title: 'Plastic Fibers', sub: 'Polyester & nylon items' }
+                },
+                europe: {
+                    badge: '5.8M Tons Discarded Yearly',
+                    title: 'Europe',
+                    summary: 'Massive fast-fashion import hub that ships millions of tons of secondhand bales overseas, overwhelming local waste systems.',
+                    g1: { pct: 24, title: 'Global Demand', sub: 'Share of retail value' },
+                    g2: { pct: 46, title: 'Exported Waste', sub: 'Shipped outside EU' },
+                    g3: { pct: 35, title: 'Microplastics', sub: 'Ocean fiber pollution' }
+                },
+                africa: {
+                    badge: '15M Used Garments Weekly',
+                    title: 'Sub-Saharan Africa',
+                    summary: 'Markets like Accra\'s Kantamanto receive 15 million secondhand garments every week from Western nations—up to 40% is unsellable trash that clogs beaches.',
+                    g1: { pct: 40, title: 'Trash Bales', sub: 'Damaged beyond resale' },
+                    g2: { pct: 68, title: 'Local Impact', sub: 'Domestic textile decline' },
+                    g3: { pct: 18, title: 'Cotton Exports', sub: 'Water-stressed crops' }
+                },
+                samerica: {
+                    badge: '39,000 Tons in Atacama Desert',
+                    title: 'South America',
+                    summary: 'Chile\'s Atacama Desert holds a mountain of unsold fast-fashion clothes visible from space, leaching toxic synthetic dyes into dry desert soil.',
+                    g1: { pct: 65, title: 'Plastic Content', sub: 'Non-biodegradable piles' },
+                    g2: { pct: 54, title: 'Pesticide Load', sub: 'Intensive cotton zones' },
+                    g3: { pct: 41, title: 'Wage Shortfall', sub: 'Regional factory hubs' }
+                }
+            };
+
+            function updateRegionGauges(key) {
+                const info = regionalData[key];
+                if (!info) return;
+                document.getElementById('reg-role-badge').textContent = info.badge;
+                document.getElementById('reg-title').textContent = info.title;
+                document.getElementById('reg-summary').textContent = info.summary;
+                const circ = 251.2;
+                [info.g1, info.g2, info.g3].forEach((g, i) => {
+                    const idx = i + 1;
+                    document.getElementById(`gauge-${idx}-circle`).style.strokeDashoffset = circ - (circ * g.pct) / 100;
+                    document.getElementById(`gauge-${idx}-val`).textContent = `${g.pct}%`;
+                    document.getElementById(`gauge-${idx}-title`).textContent = g.title;
+                    document.getElementById(`gauge-${idx}-sub`).textContent = g.sub;
+                });
+            }
+
+            function animateGlobalRecap() {
+                [
+                    { id: 'donut-seg-landfill', len: 275.2 },
+                    { id: 'donut-seg-lost', len: 52.8 },
+                    { id: 'donut-seg-down', len: 45.2 },
+                    { id: 'donut-seg-recycled', len: 3.8 }
+                ].forEach(s => {
+                    const el = document.getElementById(s.id);
+                    if (!el) return;
+                    el.style.transition = 'none';
+                    el.style.strokeDasharray = '0 377';
+                    el.getBoundingClientRect();
+                    el.style.transition = 'stroke-dasharray 1.1s cubic-bezier(0.22, 1, 0.36, 1)';
+                    el.style.strokeDasharray = `${s.len} 377`;
+                });
+
+                document.querySelectorAll('.global-carbon-bar').forEach(bar => {
+                    const target = bar.getAttribute('data-width') || '0%';
+                    bar.style.width = '0%';
+                    setTimeout(() => bar.style.width = target, 100);
+                });
+
+                const activeBtn = document.querySelector('.region-tab-btn.bg-acidLime');
+                updateRegionGauges(activeBtn ? activeBtn.getAttribute('data-region-key') : 'asia');
+            }
+            animateGlobalRecap();
+
+            document.querySelectorAll('.donut-seg').forEach(seg => {
+                seg.addEventListener('mouseenter', () => {
+                    document.getElementById('donut-center-pct').textContent = seg.getAttribute('data-pct');
+                    document.getElementById('donut-center-label').textContent = seg.getAttribute('data-label');
+                    document.getElementById('donut-detail-caption').textContent = seg.getAttribute('data-detail');
+                });
+            });
+
+            const regionBtns = document.querySelectorAll('.region-tab-btn');
+            regionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-region-key');
+                    regionBtns.forEach(b => b.className = 'region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-[#262623] text-white hover:bg-white/20 cursor-pointer');
+                    btn.className = 'region-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase bg-acidLime text-ink cursor-pointer';
+                    updateRegionGauges(key);
+                });
+            });
+
+            const replayGlobalBtn = document.getElementById('replay-global-graphs');
+            if (replayGlobalBtn) replayGlobalBtn.addEventListener('click', animateGlobalRecap);
+
+            const sdgInfo = {
+                sdg12: {
+                    borderClass: 'border-sdg12',
+                    badgeBg: 'bg-sdg12 text-white',
+                    statColor: 'text-sdg12',
+                    tag: 'UN SDG 12 // Responsible Consumption & Production',
+                    headline: 'Halving Global Textile Waste & Ending Throwaway Hauls',
+                    body: 'The UN warns that clothing production doubled since 2000 while garment lifespans fell by 36%. SDG 12 pushes governments to ban the incineration of unsold clothes and force brands to fund textile recycling.',
+                    stat: '-50% Waste'
+                },
+                sdg8: {
+                    borderClass: 'border-sdg8',
+                    badgeBg: 'bg-sdg8 text-white',
+                    statColor: 'text-sdg8',
+                    tag: 'UN SDG 8 // Decent Work & Economic Growth',
+                    headline: 'Enforcing Living Wages & Safe Factories for 75M Workers',
+                    body: 'Over 98% of garment makers earn below a living wage. UN SDG 8 mandates legally binding factory safety accords, living-wage benchmarks, and union protections across global supply chains.',
+                    stat: '100% Fair Pay'
+                },
+                sdg6: {
+                    borderClass: 'border-sdg6',
+                    badgeBg: 'bg-sdg6 text-ink',
+                    statColor: 'text-sdg6',
+                    tag: 'UN SDG 6 // Clean Water & Sanitation',
+                    headline: 'Eliminating Toxic Dye Runoff & Water-Intensive Crops',
+                    body: 'Fashion causes 20% of global industrial water pollution. UN SDG 6 requires closed-loop water filtration in dye houses and regenerative farming to cut the 2,700L water cost of a single t-shirt.',
+                    stat: '-20% Runoff'
+                },
+                sdg13: {
+                    borderClass: 'border-sdg13',
+                    badgeBg: 'bg-sdg13 text-white',
+                    statColor: 'text-sdg13',
+                    tag: 'UN SDG 13 // Climate Action',
+                    headline: 'Cutting Fashion’s 10% Carbon Share Before 2030',
+                    body: 'Through the UN Fashion Industry Charter for Climate Action, major labels are pressured to phase out coal-powered factories, switch to renewable energy, and halve greenhouse emissions by 2030.',
+                    stat: '-50% CO2e'
+                },
+                sdg14: {
+                    borderClass: 'border-sdg14',
+                    badgeBg: 'bg-sdg14 text-white',
+                    statColor: 'text-sdg14',
+                    tag: 'UN SDG 14 // Life Below Water',
+                    headline: 'Stopping 500,000 Tons of Ocean Microplastics Every Year',
+                    body: 'Washing synthetic polyester clothes releases half a million tons of plastic microfibers into marine ecosystems annually. UN SDG 14 backs washing-machine microfiber filters and bio-based textiles.',
+                    stat: 'Zero Plastic'
+                }
+            };
+
+            const sdgCards = document.querySelectorAll('.sdg-card');
+            const sdgPanel = document.getElementById('sdg-detail-panel');
+            sdgCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const key = card.getAttribute('data-sdg');
+                    const data = sdgInfo[key];
+                    if (!data || !sdgPanel) return;
+
+                    sdgCards.forEach(c => {
+                        c.classList.remove('border-white', 'shadow-brutal-sm');
+                        c.classList.add('border-transparent');
+                    });
+                    card.classList.remove('border-transparent');
+                    card.classList.add('border-white', 'shadow-brutal-sm');
+
+                    sdgPanel.className = `p-6 rounded-2xl bg-ink border-2 ${data.borderClass} transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-6`;
+                    const tagEl = document.getElementById('sdg-panel-tag');
+                    tagEl.className = `inline-block px-3 py-1 rounded-md ${data.badgeBg} text-xs font-extrabold uppercase tracking-wider`;
+                    tagEl.textContent = data.tag;
+
+                    document.getElementById('sdg-panel-headline').textContent = data.headline;
+                    document.getElementById('sdg-panel-body').textContent = data.body;
+
+                    const statEl = document.getElementById('sdg-panel-stat');
+                    statEl.className = `font-display text-2xl font-extrabold ${data.statColor}`;
+                    statEl.textContent = data.stat;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

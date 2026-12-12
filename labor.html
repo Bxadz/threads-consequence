@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03. Human Cost — Threads // Consequence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#141413',
+                        cream: '#FAF7F0',
+                        acidLime: '#C8F542',
+                        cyanPulse: '#00B4D8',
+                        electricViolet: '#8338EC',
+                        solarGold: '#FFB703',
+                        magentaPop: '#EC4899',
+                        roseSoft: '#FCE7F3'
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'brutal': '5px 5px 0px 0px #141413',
+                        'brutal-sm': '3px 3px 0px 0px #141413'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-roseSoft/70 text-ink font-sans antialiased selection:bg-magentaPop selection:text-white overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group text-left">
+                <span class="w-4 h-4 rounded-sm bg-magentaPop border-2 border-ink rotate-12 group-hover:rotate-45 transition-transform inline-block"></span>
+                <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight uppercase text-ink">
+                    Threads // Consequence
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">01. Intro</a>
+                <a href="environment.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">02. Eco-Damage</a>
+                <a href="labor.html" class="px-3.5 py-2 rounded-xl border-2 bg-magentaPop text-white border-ink shadow-brutal-sm">03. Human Cost</a>
+                <a href="corporate.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">04. Big Brands</a>
+                <a href="supply.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">05. Wage Gap</a>
+                <a href="manifesto.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">06. Fight Back</a>
+                <a href="global.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">07. World Data</a>
+            </nav>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="lg:hidden p-2.5 rounded-xl border-2 border-ink bg-magentaPop text-white shadow-brutal-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t-2 border-ink bg-cream px-4 py-5 space-y-2.5">
+            <a href="index.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">01. Intro — The Haul Trap</a>
+            <a href="environment.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">02. Eco-Damage — Toxic Rivers &amp; Microplastics</a>
+            <a href="labor.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-magentaPop text-white">03. Human Cost — Behind the $5 Tee</a>
+            <a href="corporate.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">04. Big Brands — Ultra-Fast Overproduction</a>
+            <a href="supply.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">05. Wage Gap — Supply Chain Secrets</a>
+            <a href="manifesto.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">06. Fight Back — Slow Fashion Checklist</a>
+            <a href="global.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-ink text-acidLime">07. World Data — Animated Global Recap</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-16 sm:py-20 bg-magentaPop text-white border-b-2 border-ink">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-ink text-white font-extrabold text-xs uppercase tracking-widest">
+                        Chapter 03 // Behind The Seams
+                    </span>
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.05]">
+                        WHO MAKES YOUR CLOTHES FOR <span class="bg-acidLime text-ink px-3 rounded-xl border-2 border-ink inline-block rotate-1">$0.45</span> A SHIRT?
+                    </h1>
+                    <p class="text-lg text-white/90 leading-relaxed">
+                        75 million garment workers—80% of them young women aged 18–35—work 14 to 16 hour shifts under impossible quotas so fast-fashion brands can drop new styles every week.
+                    </p>
+                </div>
+                <div class="lg:col-span-5">
+                    <figure class="bg-white p-4 rounded-3xl border-2 border-ink shadow-brutal">
+                        <div class="overflow-hidden rounded-2xl aspect-[4/3] border-2 border-ink">
+                            <img
+                                src="https://images.unsplash.com/photo-1605289982774-9a6fef564df8?auto=format&fit=crop&w=900&q=80"
+                                alt="Garment factory textile machinery"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/900x675/EC4899/FFFFFF?text=75M+Garment+Workers';"
+                            />
+                        </div>
+                        <figcaption class="pt-3 px-1 flex justify-between text-xs font-extrabold uppercase text-ink">
+                            <span>80% Women Aged 18–35</span>
+                            <span class="text-magentaPop">1.8% Worker Cut</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Price Tag Receipt Calculator -->
+        <section class="py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-ink shadow-brutal">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b-2 border-dashed border-ink/30">
+                        <div>
+                            <span class="px-3 py-1 rounded-lg bg-magentaPop text-white text-xs font-extrabold uppercase">Interactive Price Receipt</span>
+                            <h2 class="mt-2 font-display text-3xl font-extrabold text-ink">Slide Retail Price: $<span id="retail-price-val" class="text-magentaPop">25.00</span></h2>
+                        </div>
+                        <div class="w-full sm:w-72">
+                            <input id="shirt-price-slider" type="range" min="10" max="100" value="25" step="5" class="w-full accent-magentaPop cursor-pointer" />
+                            <div class="flex justify-between text-xs font-bold mt-1">
+                                <span>$10 Tee</span>
+                                <span>$50 Hoodie</span>
+                                <span>$100 Coat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm font-extrabold mb-1.5">
+                                <span>Brand Profit, Ads &amp; Retail Markup (58%)</span>
+                                <span id="cut-brand" class="text-electricViolet">$14.50</span>
+                            </div>
+                            <div class="w-full h-5 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                                <div class="h-full bg-electricViolet" style="width: 58%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-extrabold mb-1.5">
+                                <span>Fabric, Shipping &amp; Taxes (29%)</span>
+                                <span id="cut-materials" class="text-cyanPulse">$7.25</span>
+                            </div>
+                            <div class="w-full h-5 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                                <div class="h-full bg-cyanPulse" style="width: 29%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-extrabold mb-1.5">
+                                <span>Factory Overhead &amp; Owner Cut (11.2%)</span>
+                                <span id="cut-factory" class="text-solarGold">$2.80</span>
+                            </div>
+                            <div class="w-full h-5 bg-cream rounded-xl border-2 border-ink overflow-hidden">
+                                <div class="h-full bg-solarGold" style="width: 11.2%;"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-roseSoft border-2 border-ink">
+                            <div class="flex justify-between text-base font-extrabold text-magentaPop mb-2">
+                                <span>ACTUAL WORKER WAGE (1.8%)</span>
+                                <span id="cut-worker">$0.45</span>
+                            </div>
+                            <div class="w-full h-5 bg-white rounded-xl border-2 border-ink overflow-hidden">
+                                <div class="h-full bg-magentaPop" style="width: 3%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex flex-wrap justify-between gap-4">
+                    <a href="environment.html" class="px-6 py-3 rounded-xl bg-white border-2 border-ink font-bold text-xs uppercase shadow-brutal-sm">&larr; 02. Eco-Damage</a>
+                    <a href="corporate.html" class="px-6 py-3 rounded-xl bg-electricViolet text-white border-2 border-ink font-bold text-xs uppercase shadow-brutal-sm">Next: 04. Big Brands &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-cream border-t-2 border-cream/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <span class="font-display text-lg font-extrabold uppercase text-acidLime">Threads // Consequence</span>
+                <p class="mt-1 text-xs text-cream/70">Visual zine exposing fast fashion's true cost across people, brands, and the planet.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs font-bold uppercase">
+                <a href="index.html" class="hover:text-coral">01. Intro</a>
+                <a href="environment.html" class="hover:text-cyanPulse">02. Eco</a>
+                <a href="labor.html" class="text-magentaPop underline">03. Human</a>
+                <a href="corporate.html" class="hover:text-electricViolet">04. Brands</a>
+                <a href="supply.html" class="hover:text-solarGold">05. Wages</a>
+                <a href="manifesto.html" class="hover:text-acidLime">06. Action</a>
+                <a href="global.html" class="hover:text-acidLime">07. World Data</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            const priceSlider = document.getElementById('shirt-price-slider');
+            if (priceSlider) {
+                priceSlider.addEventListener('input', () => {
+                    const price = parseFloat(priceSlider.value);
+                    document.getElementById('retail-price-val').textContent = price.toFixed(2);
+                    document.getElementById('cut-brand').textContent = `$${(price * 0.58).toFixed(2)}`;
+                    document.getElementById('cut-materials').textContent = `$${(price * 0.29).toFixed(2)}`;
+                    document.getElementById('cut-factory').textContent = `$${(price * 0.112).toFixed(2)}`;
+                    document.getElementById('cut-worker').textContent = `$${(price * 0.018).toFixed(2)}`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

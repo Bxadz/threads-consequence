@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02. Eco-Damage — Threads // Consequence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#141413',
+                        cream: '#FAF7F0',
+                        coral: '#FF4D36',
+                        acidLime: '#C8F542',
+                        cyanPulse: '#00B4D8',
+                        deepOcean: '#023E8A',
+                        electricViolet: '#8338EC',
+                        solarGold: '#FFB703',
+                        magentaPop: '#EC4899'
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'brutal': '5px 5px 0px 0px #141413',
+                        'brutal-sm': '3px 3px 0px 0px #141413',
+                        'brutal-white': '5px 5px 0px 0px #FAF7F0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .animated-bar { transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
+</head>
+<body class="bg-cyanPulse/15 text-ink font-sans antialiased selection:bg-cyanPulse selection:text-white overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group text-left">
+                <span class="w-4 h-4 rounded-sm bg-cyanPulse border-2 border-ink rotate-12 group-hover:rotate-45 transition-transform inline-block"></span>
+                <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight uppercase text-ink">
+                    Threads // Consequence
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" aria-label="Chapter Navigation">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">01. Intro</a>
+                <a href="environment.html" class="px-3.5 py-2 rounded-xl border-2 bg-cyanPulse text-ink border-ink shadow-brutal-sm">02. Eco-Damage</a>
+                <a href="labor.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">03. Human Cost</a>
+                <a href="corporate.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">04. Big Brands</a>
+                <a href="supply.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">05. Wage Gap</a>
+                <a href="manifesto.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">06. Fight Back</a>
+                <a href="global.html" class="px-3.5 py-2 rounded-xl border-2 border-transparent text-ink/75 hover:border-ink hover:bg-white transition-all">07. World Data</a>
+            </nav>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="lg:hidden p-2.5 rounded-xl border-2 border-ink bg-cyanPulse text-ink shadow-brutal-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t-2 border-ink bg-cream px-4 py-5 space-y-2.5">
+            <a href="index.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">01. Intro — The Haul Trap</a>
+            <a href="environment.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-cyanPulse text-ink">02. Eco-Damage — Toxic Rivers &amp; Microplastics</a>
+            <a href="labor.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">03. Human Cost — Behind the $5 Tee</a>
+            <a href="corporate.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">04. Big Brands — Ultra-Fast Overproduction</a>
+            <a href="supply.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">05. Wage Gap — Supply Chain Secrets</a>
+            <a href="manifesto.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-white text-ink">06. Fight Back — Slow Fashion Checklist</a>
+            <a href="global.html" class="block w-full px-4 py-3 rounded-xl border-2 border-ink text-sm font-bold uppercase bg-ink text-acidLime">07. World Data — Animated Global Recap</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="py-16 sm:py-20 bg-deepOcean text-white border-b-2 border-ink">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-cyanPulse text-ink font-extrabold text-xs uppercase tracking-widest border-2 border-ink">
+                        Chapter 02 // Ecological Cost
+                    </span>
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.05]">
+                        YOUR HOODIE IS MADE OF <span class="text-cyanPulse underline decoration-wavy">CRUDE OIL.</span>
+                    </h1>
+                    <p class="text-lg text-white/85 leading-relaxed">
+                        Over 60% of fast fashion is synthetic polyester spun from fossil fuels. Every laundry cycle sheds invisible microplastics into rivers, fish, and drinking water—while toxic chemical dyes turn entire river basins neon.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <figure class="bg-cyanPulse p-4 rounded-3xl border-2 border-ink shadow-brutal-white">
+                        <div class="overflow-hidden rounded-2xl aspect-[4/3] border-2 border-ink">
+                            <img
+                                src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80"
+                                alt="Discarded textile and plastic waste piled outdoors"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/900x675/023E8A/00B4D8?text=500K+Tons+Microplastics';"
+                            />
+                        </div>
+                        <figcaption class="pt-3 px-1 flex justify-between text-xs font-extrabold uppercase text-ink">
+                            <span>200+ Years to Decompose</span>
+                            <span>500K Tons Microfibers/Yr</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Ecological Impact Cards -->
+        <section class="py-12 border-b-2 border-ink bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-3xl bg-cyanPulse/20 border-2 border-ink shadow-brutal-sm">
+                    <span class="px-3 py-1 rounded-lg bg-deepOcean text-white text-xs font-extrabold uppercase">01 // Water Poisoning</span>
+                    <h3 class="mt-3 font-display text-2xl font-extrabold text-ink">20% of Industrial Runoff</h3>
+                    <p class="mt-2 text-sm text-ink/80 font-medium leading-relaxed">
+                        Over 8,000 synthetic chemicals—including lead, mercury, and arsenic—are used to bleach and dye textiles, often dumped untreated into local rivers.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-acidLime/30 border-2 border-ink shadow-brutal-sm">
+                    <span class="px-3 py-1 rounded-lg bg-ink text-acidLime text-xs font-extrabold uppercase">02 // Ocean Plastic</span>
+                    <h3 class="mt-3 font-display text-2xl font-extrabold text-ink">700,000 Fibers Per Wash</h3>
+                    <p class="mt-2 text-sm text-ink/80 font-medium leading-relaxed">
+                        A single load of polyester laundry releases up to 700,000 microscopic plastic fibers that pass straight through treatment plants into the ocean.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-coral/15 border-2 border-ink shadow-brutal-sm">
+                    <span class="px-3 py-1 rounded-lg bg-coral text-white text-xs font-extrabold uppercase">03 // Soil Depletion</span>
+                    <h3 class="mt-3 font-display text-2xl font-extrabold text-ink">16% of Global Pesticides</h3>
+                    <p class="mt-2 text-sm text-ink/80 font-medium leading-relaxed">
+                        Conventional cotton covers just 2.5% of farmland yet consumes 16% of all insecticides worldwide, draining rivers like the Aral Sea dry.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Material Footprint Lab -->
+        <section class="py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-ink shadow-brutal">
+                    <span class="px-3 py-1 rounded-lg bg-cyanPulse border border-ink text-xs font-extrabold uppercase">Interactive Material Lab</span>
+                    <h2 class="mt-3 font-display text-3xl font-extrabold text-ink">Tap a Fabric to Inspect Its Damage</h2>
+
+                    <div class="flex flex-wrap gap-3 my-6" id="fabric-selector">
+                        <button type="button" data-fabric="polyester" class="fabric-btn px-5 py-3 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-deepOcean text-white shadow-brutal-sm cursor-pointer">
+                            Virgin Polyester (Plastic)
+                        </button>
+                        <button type="button" data-fabric="cotton" class="fabric-btn px-5 py-3 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink hover:bg-cyanPulse/20 cursor-pointer">
+                            Conventional Cotton
+                        </button>
+                        <button type="button" data-fabric="viscose" class="fabric-btn px-5 py-3 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink hover:bg-cyanPulse/20 cursor-pointer">
+                            Cheap Viscose / Rayon
+                        </button>
+                        <button type="button" data-fabric="linen" class="fabric-btn px-5 py-3 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink hover:bg-cyanPulse/20 cursor-pointer">
+                            Organic Flax Linen (Hero)
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-4 border-t-2 border-ink/10">
+                        <div class="md:col-span-5 space-y-3">
+                            <span id="fabric-badge" class="inline-block px-3 py-1 rounded-md bg-coral text-white text-xs font-extrabold uppercase">Fossil Fuel Fiber</span>
+                            <h3 id="fabric-title" class="font-display text-2xl font-extrabold text-ink">Virgin Polyester</h3>
+                            <p id="fabric-desc" class="text-sm text-ink/80 font-medium leading-relaxed">
+                                Made from petroleum. Takes 200+ years to decompose and sheds 700,000 microplastic fibers in a single wash cycle.
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-7 space-y-5 bg-cyanPulse/10 p-6 rounded-2xl border-2 border-ink">
+                            <div>
+                                <div class="flex justify-between text-xs font-extrabold uppercase mb-1.5">
+                                    <span>Water Guilt</span>
+                                    <span id="metric-water-label">Low (60L)</span>
+                                </div>
+                                <div class="w-full h-4 bg-white rounded-full border-2 border-ink overflow-hidden">
+                                    <div id="metric-water-bar" class="animated-bar h-full bg-cyanPulse" style="width: 15%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-extrabold uppercase mb-1.5">
+                                    <span>Carbon Pollution</span>
+                                    <span id="metric-carbon-label">Very High (9.5 kg CO2)</span>
+                                </div>
+                                <div class="w-full h-4 bg-white rounded-full border-2 border-ink overflow-hidden">
+                                    <div id="metric-carbon-bar" class="animated-bar h-full bg-coral" style="width: 92%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-extrabold uppercase mb-1.5">
+                                    <span>Biodegradability (Higher = Better)</span>
+                                    <span id="metric-bio-label">0% — Lasts 200+ Years</span>
+                                </div>
+                                <div class="w-full h-4 bg-white rounded-full border-2 border-ink overflow-hidden">
+                                    <div id="metric-bio-bar" class="animated-bar h-full bg-acidLime" style="width: 4%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex flex-wrap justify-between gap-4">
+                    <a href="index.html" class="px-6 py-3 rounded-xl bg-white border-2 border-ink font-bold text-xs uppercase shadow-brutal-sm">&larr; 01. Intro</a>
+                    <a href="labor.html" class="px-6 py-3 rounded-xl bg-magentaPop text-white border-2 border-ink font-bold text-xs uppercase shadow-brutal-sm">Next: 03. Human Cost &rarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-cream border-t-2 border-cream/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <span class="font-display text-lg font-extrabold uppercase text-acidLime">Threads // Consequence</span>
+                <p class="mt-1 text-xs text-cream/70">Visual zine exposing fast fashion's true cost across people, brands, and the planet.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs font-bold uppercase">
+                <a href="index.html" class="hover:text-coral">01. Intro</a>
+                <a href="environment.html" class="text-cyanPulse underline">02. Eco</a>
+                <a href="labor.html" class="hover:text-magentaPop">03. Human</a>
+                <a href="corporate.html" class="hover:text-electricViolet">04. Brands</a>
+                <a href="supply.html" class="hover:text-solarGold">05. Wages</a>
+                <a href="manifesto.html" class="hover:text-acidLime">06. Action</a>
+                <a href="global.html" class="hover:text-acidLime">07. World Data</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            const fabricData = {
+                polyester: {
+                    badge: 'Fossil Fuel Fiber',
+                    badgeClass: 'bg-coral text-white',
+                    title: 'Virgin Polyester',
+                    desc: 'Made from petroleum. Takes 200+ years to decompose and sheds 700,000 microplastic fibers in a single wash cycle.',
+                    waterPct: '15%', waterLabel: 'Low (60L)',
+                    carbonPct: '92%', carbonLabel: 'Very High (9.5 kg CO2)',
+                    bioPct: '4%', bioLabel: '0% — Lasts 200+ Years'
+                },
+                cotton: {
+                    badge: 'Thirsty Crop',
+                    badgeClass: 'bg-solarGold text-ink',
+                    title: 'Conventional Cotton',
+                    desc: 'Biodegradable, but absorbs 16% of global insecticides and 2,700 liters of freshwater for a single shirt.',
+                    waterPct: '95%', waterLabel: 'Extreme (2,700L / shirt)',
+                    carbonPct: '55%', carbonLabel: 'Moderate (4.3 kg CO2)',
+                    bioPct: '85%', bioLabel: 'High (Decomposes in 5 months)'
+                },
+                viscose: {
+                    badge: 'Deforestation Risk',
+                    badgeClass: 'bg-electricViolet text-white',
+                    title: 'Cheap Viscose / Rayon',
+                    desc: 'Processed from wood pulp using toxic carbon disulfide—fueling rainforest logging across Indonesia and the Amazon.',
+                    waterPct: '64%', waterLabel: 'High (1,100L / shirt)',
+                    carbonPct: '68%', carbonLabel: 'High (5.8 kg CO2)',
+                    bioPct: '80%', bioLabel: 'High (Plant cellulose)'
+                },
+                linen: {
+                    badge: 'Best Natural Choice',
+                    badgeClass: 'bg-acidLime text-ink',
+                    title: 'Organic Flax Linen',
+                    desc: 'Grows naturally on rainwater with zero synthetic pesticides, enriches soil health, and lasts for decades.',
+                    waterPct: '12%', waterLabel: 'Minimal (Rain-fed)',
+                    carbonPct: '18%', carbonLabel: 'Very Low (1.5 kg CO2)',
+                    bioPct: '100%', bioLabel: '100% Compostable'
+                }
+            };
+
+            const fabricBtns = document.querySelectorAll('.fabric-btn');
+            fabricBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-fabric');
+                    const item = fabricData[key];
+                    if (!item) return;
+
+                    fabricBtns.forEach(b => {
+                        b.className = 'fabric-btn px-5 py-3 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-white text-ink hover:bg-cyanPulse/20 cursor-pointer';
+                    });
+                    btn.className = 'fabric-btn px-5 py-3 rounded-xl text-xs font-extrabold uppercase border-2 border-ink bg-deepOcean text-white shadow-brutal-sm cursor-pointer';
+
+                    const badgeEl = document.getElementById('fabric-badge');
+                    badgeEl.textContent = item.badge;
+                    badgeEl.className = `inline-block px-3 py-1 rounded-md text-xs font-extrabold uppercase ${item.badgeClass}`;
+
+                    document.getElementById('fabric-title').textContent = item.title;
+                    document.getElementById('fabric-desc').textContent = item.desc;
+                    document.getElementById('metric-water-label').textContent = item.waterLabel;
+                    document.getElementById('metric-water-bar').style.width = item.waterPct;
+                    document.getElementById('metric-carbon-label').textContent = item.carbonLabel;
+                    document.getElementById('metric-carbon-bar').style.width = item.carbonPct;
+                    document.getElementById('metric-bio-label').textContent = item.bioLabel;
+                    document.getElementById('metric-bio-bar').style.width = item.bioPct;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
